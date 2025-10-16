@@ -1,0 +1,14 @@
+
+.change-theme {
+  border: none;
+  background: transparent;
+  font-size: 1.4rem;
+  cursor: pointer;
+  padding: 0.25rem 0.5rem;
+}
+.change-theme.light { color: #ffb300; }
+.change-theme.dark { color: #90caf9; }
+
+/* optional body theme colors */
+body.light { --bg: #f7f7fa; --text: #222; }
+body.dark { --bg: #121212; --text: #f7f7fa; }

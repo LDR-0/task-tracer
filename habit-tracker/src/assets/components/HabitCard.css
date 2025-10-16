@@ -44,3 +44,6 @@
   cursor: pointer;
   font-size: 1rem;
 }
+
+.habit-actions { display:flex; gap:8px; align-items:center; margin-left:8px; }
+.habit-edit { background: transparent; border: none; color: #1565c0; cursor: pointer; font-size: 1rem; }

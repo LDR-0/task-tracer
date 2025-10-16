@@ -2,6 +2,9 @@ import { useState } from 'react';
 import './App.css';
 import HabitCard from './assets/components/HabitCard';
 import ProgressBar from './assets/components/ProgressBar';
+import CangeTheme from './assets/components/CangeTheme';
+import DeleteHabbit from './assets/components/DeleteHabbit';
+import RedactHabbit from './assets/components/RedactHabbit';
 
 const DEFAULT_HABITS = [
   { name: 'Подъём', emoji: '⏰' },
@@ -17,6 +20,7 @@ function App() {
   const [checked, setChecked] = useState(() => DEFAULT_HABITS.map(() => false));
   const [newHabit, setNewHabit] = useState('');
   const [newEmoji, setNewEmoji] = useState('');
+  const [editingIdx, setEditingIdx] = useState(null);
 
   const handleToggle = idx => {
     setChecked(prev => {
@@ -47,6 +51,12 @@ function App() {
   const handleDelete = idx => {
     setHabits(prev => prev.filter((_, i) => i !== idx));
     setChecked(prev => prev.filter((_, i) => i !== idx));
+    if (editingIdx === idx) setEditingIdx(null);
+  };
+
+  const handleEditSave = (idx, { name, emoji }) => {
+    setHabits(prev => prev.map((h, i) => i === idx ? { name, emoji } : h));
+    setEditingIdx(null);
   };
 
   const percent = habits.length === 0 ? 0 : Math.round((checked.filter(Boolean).length / habits.length) * 100);
@@ -55,6 +65,7 @@ function App() {
     <div className="app-container">
       <header>
         <h1>Трекер привычек</h1>
+        <CangeTheme />
       </header>
 
       <ProgressBar percent={percent} />
@@ -66,18 +77,31 @@ function App() {
 
       <div className="habits-list">
         {habits.map((h, idx) => (
-          <HabitCard
-            key={h.name + idx}
-            habit={h.name}
-            emoji={h.emoji}
-            checked={checked[idx]}
-            onCheck={() => handleToggle(idx)}
-            onDelete={() => handleDelete(idx)}
-          />
+          <div key={h.name + idx} style={{position:'relative'}}>
+            <HabitCard
+              habit={h.name}
+              emoji={h.emoji}
+              checked={checked[idx]}
+              onCheck={() => handleToggle(idx)}
+              onDelete={() => handleDelete(idx)}
+              onEdit={() => setEditingIdx(idx)}
+            />
+            {editingIdx === idx && (
+              <RedactHabbit
+                initialName={h.name}
+                initialEmoji={h.emoji}
+                onSave={(data) => handleEditSave(idx, data)}
+                onCancel={() => setEditingIdx(null)}
+              />
+            )}
+          </div>
         ))}
       </div>
 
-      <button className="reset-btn" onClick={handleReset}>Сбросить день</button>
+      <div style={{display:'flex',gap:8,marginTop:12}}>
+        <button className="reset-btn" onClick={handleReset}>Сбросить день</button>
+        <DeleteHabbit onDeleteAll={() => { setHabits([]); setChecked([]); }} />
+      </div>
     </div>
   );
 }
