@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import './RedactHabbit.css';
 
 export default function RedactHabbit({ initialName = '', initialEmoji = '', onSave, onCancel }) {

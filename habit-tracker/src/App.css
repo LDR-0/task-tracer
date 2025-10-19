@@ -1,8 +1,71 @@
+:root {
+  --bg: #f7f7fa;
+  --text: #222;
+  --card-bg: #fff;
+  --card-bg-checked: #e0f7fa;
+  --streak-color: #e67e22;
+  --progress-bg: #e0e0e0;
+  --progress-color: #4caf50;
+  --modal-bg: #fff;
+  --calendar-bg: #f0f0f0;
+  --calendar-text: #555;
+  --calendar-done-bg: #4caf50;
+  --calendar-done-text: #fff;
+  --quote-bg: #e3f2fd;
+  --quote-text: #1976d2;
+  --quote-accent: #1976d2;
+  --toggle-bg: #e0e0e0;
+  --toggle-color: #222;
+  --text-main: var(--text);
+  --button-bg: #1a1a1a;
+  --button-text: #fff;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  margin: 0;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+  transition: background 0.25s ease, color 0.25s ease;
+}
+
+/* dark theme overrides */
+body.dark {
+  --bg: #121217;
+  --text: #f7f7fa;
+  --card-bg: #232634;
+  --card-bg-checked: #2e7d32;
+  --streak-color: #ffb300;
+  --progress-bg: #232634;
+  --progress-color: #81c784;
+  --modal-bg: #232634;
+  --calendar-bg: #232634;
+  --calendar-text: #b0b0b0;
+  --calendar-done-bg: #388e3c;
+  --calendar-done-text: #fff;
+  --quote-bg: #263238;
+  --quote-text: #90caf9;
+  --quote-accent: #90caf9;
+  --toggle-bg: #232634;
+  --toggle-color: #f7f7fa;
+  --button-bg: #2b2b2b;
+  --button-text: #fff;
+}
+
 #root {
   max-width: 1280px;
   margin: 0 auto;
   padding: 2rem;
   text-align: center;
+}
+
+.app-container {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 2rem 1rem;
+  min-height: 100vh;
+  background: transparent; /* body provides background */
+  color: inherit; /* inherit from body */
 }
 
 .logo {

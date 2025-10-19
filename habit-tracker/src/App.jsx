@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import './App.css';
 import HabitCard from './assets/components/HabitCard';
 import ProgressBar from './assets/components/ProgressBar';
@@ -16,8 +16,28 @@ const DEFAULT_HABITS = [
 ];
 
 function App() {
-  const [habits, setHabits] = useState(DEFAULT_HABITS);
-  const [checked, setChecked] = useState(() => DEFAULT_HABITS.map(() => false));
+  const [habits, setHabits] = useState(() => {
+    try {
+      const raw = window.localStorage.getItem('habits');
+      if (raw) return JSON.parse(raw);
+    } catch {
+      /* ignore */
+    }
+    return DEFAULT_HABITS;
+  });
+
+  const [checked, setChecked] = useState(() => {
+    try {
+      const raw = window.localStorage.getItem('checked');
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed)) return parsed;
+      }
+    } catch {
+      /* ignore */
+    }
+    return DEFAULT_HABITS.map(() => false);
+  });
   const [newHabit, setNewHabit] = useState('');
   const [newEmoji, setNewEmoji] = useState('');
   const [editingIdx, setEditingIdx] = useState(null);
@@ -53,6 +73,24 @@ function App() {
     setChecked(prev => prev.filter((_, i) => i !== idx));
     if (editingIdx === idx) setEditingIdx(null);
   };
+
+  useEffect(() => {
+    setChecked(prev => {
+      if (!Array.isArray(prev)) return habits.map(() => false);
+      if (prev.length === habits.length) return prev;
+      if (prev.length < habits.length) return [...prev, ...Array(habits.length - prev.length).fill(false)];
+      return prev.slice(0, habits.length);
+    });
+  }, [habits]);
+
+  useEffect(() => {
+    try {
+      window.localStorage.setItem('habits', JSON.stringify(habits));
+      window.localStorage.setItem('checked', JSON.stringify(checked));
+    } catch {
+      /* ignore */
+    }
+  }, [habits, checked]);
 
   const handleEditSave = (idx, { name, emoji }) => {
     setHabits(prev => prev.map((h, i) => i === idx ? { name, emoji } : h));
